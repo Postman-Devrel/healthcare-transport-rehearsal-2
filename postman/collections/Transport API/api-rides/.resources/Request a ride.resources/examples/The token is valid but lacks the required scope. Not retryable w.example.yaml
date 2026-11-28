@@ -1,0 +1,40 @@
+$kind: http-example
+name: The token is valid but lacks the required scope. Not retryable with the same token.
+request:
+  url: "{{baseUrl}}/api/rides"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "patient_id": 1001,
+        "pickup_address": "12 Beacon Street, Boston, MA 02108",
+        "destination_facility": "Riverside Dialysis Center",
+        "pickup_at": "2026-12-02T07:30:00Z",
+        "mobility_needs": "wheelchair",
+        "notes": "Ring the bell twice, ground floor."
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "insufficient scope",
+        "required": [
+          "transport.write"
+        ],
+        "have": [
+          "transport.read"
+        ]
+      }
+order: 3000

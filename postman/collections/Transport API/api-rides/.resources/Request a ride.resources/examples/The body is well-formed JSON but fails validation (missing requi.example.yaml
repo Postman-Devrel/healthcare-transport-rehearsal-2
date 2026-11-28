@@ -1,0 +1,37 @@
+$kind: http-example
+name: |
+  The body is well-formed JSON but fails validation (missing required
+  field, `pickup_at` in the past, unknown `mobility_needs` value).
+  Fix the input; retrying the same request fails again.
+request:
+  url: "{{baseUrl}}/api/rides"
+  method: POST
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "patient_id": 1001,
+        "pickup_address": "12 Beacon Street, Boston, MA 02108",
+        "destination_facility": "Riverside Dialysis Center",
+        "pickup_at": "2026-12-02T07:30:00Z",
+        "mobility_needs": "wheelchair",
+        "notes": "Ring the bell twice, ground floor."
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "pickup_at must be in the future"
+      }
+order: 4000

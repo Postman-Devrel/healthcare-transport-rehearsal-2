@@ -1,0 +1,37 @@
+$kind: http-example
+name: The token is valid but lacks the required scope. Not retryable with the same token.
+request:
+  url: "{{baseUrl}}/api/rides/:ride_id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: ride_id
+      value: "5001"
+      disabled: false
+      description: (Required) Primary key of the ride.
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "insufficient scope",
+        "required": [
+          "transport.write"
+        ],
+        "have": [
+          "transport.read"
+        ]
+      }
+order: 3000

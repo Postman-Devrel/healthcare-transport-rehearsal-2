@@ -1,0 +1,30 @@
+$kind: http-request
+description: |
+  Creates a ride in `requested` status. `patient_id`, `pickup_address`,
+  `destination_facility` and `pickup_at` are required. `pickup_at` must be
+  in the future.
+
+  Requires scope `transport.write`.
+url: "{{baseUrl}}/api/rides"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "patient_id": 1001,
+      "pickup_address": "12 Beacon Street, Boston, MA 02108",
+      "destination_facility": "Riverside Dialysis Center",
+      "pickup_at": "2026-12-02T07:30:00Z",
+      "mobility_needs": "wheelchair",
+      "notes": "Ring the bell twice, ground floor."
+    }
+settings: {}
+examples: ./.resources/Request a ride.resources/examples
+order: 2000
+scripts:
+  - type: afterResponse
+    code: pm.test('Request a ride returns 201', () => pm.response.to.have.status(201)); pm.test('Created ride is requested', () => { const b = pm.response.json(); pm.expect(b).to.have.property('id'); pm.expect(b.status).to.eql('requested'); });
+    language: text/javascript

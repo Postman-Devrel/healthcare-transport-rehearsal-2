@@ -1,0 +1,31 @@
+$kind: http-example
+name: "`limit` or `offset` is out of range or not an integer. Fix the input; retrying fails again."
+request:
+  url: "{{baseUrl}}/api/rides?limit=25&offset=0&status=requested&patient_id=1001"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  queryParams:
+    limit: "25"
+    offset: "0"
+    status: requested
+    patient_id: "1001"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "limit must be an integer between 1 and 200"
+      }
+order: 2000

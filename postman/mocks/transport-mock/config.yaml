@@ -1,0 +1,21 @@
+version: 1
+id: 7b06db6a-aaa1-498c-a136-402976c370fb
+name: Transport mock
+slug: transport-mock
+protocol: http
+port: 4500
+origin:
+  - myhealthcare.dev
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+generatedFrom:
+  type: spec
+  mode: static
+  path: ../../../openapi.yaml
+  specHash: sha256:fd05be0520f88709ab3d69839dad665b0a7862a5d3d1924be9deb26b07e3f5ed
+  handlerHash: sha256:4f201cd88c4ee4d40415c0339a2443553dd82e510aad79b9c0f22cc497eedf56
+  generator:
+    engine: cli-offline
+    version: 1.94.0

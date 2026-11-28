@@ -1,0 +1,26 @@
+$kind: http-example
+name: Unhandled server error (for example the database is unreachable). Retrying is safe for reads; for `POST`, check first that the ride was not created.
+request:
+  url: "{{baseUrl}}/health"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "internal server error"
+      }
+order: 2000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: |
+  Returns one ride by id.
+
+  Requires scope `transport.read`.
+url: "{{baseUrl}}/api/rides/:ride_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: ride_id
+    value: "5001"
+    disabled: false
+    description: (Required) Primary key of the ride.
+settings: {}
+examples: ./.resources/Get a ride.resources/examples
+order: 3000
+scripts:
+  - type: afterResponse
+    code: pm.test('Get a ride returns 200', () => pm.response.to.have.status(200)); pm.test('Ride has id and status', () => { const b = pm.response.json(); pm.expect(b).to.have.property('id'); pm.expect(b).to.have.property('status'); });
+    language: text/javascript

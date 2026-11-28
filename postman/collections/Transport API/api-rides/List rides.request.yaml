@@ -1,0 +1,35 @@
+$kind: http-request
+description: |
+  Returns a page of rides plus the total count matching the filter,
+  ordered by `id` ascending. Offset-based pagination: request the next
+  page with `offset = offset + limit`.
+
+  Requires scope `transport.read`.
+url: "{{baseUrl}}/api/rides?limit=25&offset=0&status=requested&patient_id=1001"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: limit
+    value: "25"
+    disabled: false
+    description: Page size. Defaults to 50, maximum 200.
+  - key: offset
+    value: "0"
+    disabled: false
+    description: Number of rows to skip.
+  - key: status
+    value: requested
+    disabled: false
+    description: Exact match on the ride status.
+  - key: patient_id
+    value: "1001"
+    disabled: false
+    description: Only rides requested for this patient (id from `patients-service`).
+settings: {}
+examples: ./.resources/List rides.resources/examples
+order: 1000
+scripts:
+  - type: afterResponse
+    code: pm.test('List rides returns 200', () => pm.response.to.have.status(200)); pm.test('Page has count and items[]', () => { const b = pm.response.json(); pm.expect(b).to.have.property('count'); pm.expect(b.items).to.be.an('array'); });
+    language: text/javascript
