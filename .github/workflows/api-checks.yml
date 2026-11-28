@@ -1,0 +1,35 @@
+name: API checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Postman CLI
+        run: |
+          curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
+          postman --version
+
+      # No POSTMAN_API_KEY: every gate below runs locally, with no login.
+      - name: Contract lint (syntax)
+        run: postman spec lint ./openapi.yaml --issueType=syntax -f error
+
+      - name: Collection lint
+        run: postman collection lint "postman/collections/Transport API" -f error
+
+      - name: Collection run against the local mock
+        run: |
+          postman collection run "postman/collections/Transport API" \
+            --use-mock '{{baseUrl}} mock:./postman/mocks/transport-mock'
+
+      - name: AI readiness
+        run: postman collection ai-readiness "postman/collections/Transport API" --min-score 60

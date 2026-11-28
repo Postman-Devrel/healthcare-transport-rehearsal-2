@@ -1,0 +1,23 @@
+$kind: collection
+description: |
+  HTTP API for `transport-service` (domain: **transport**, port **8200**).
+
+  A ride is a pickup request for a patient who needs transport to a facility
+  (dialysis, physiotherapy, a scheduled consultation). Rides are created in
+  `requested` status and move through `assigned`, `completed` or `cancelled`.
+
+  ### Errors
+  Every error response is JSON of the form `{"error": "<message>"}`, except
+  `403` which also carries the scope gap.
+
+  ### Scopes
+  Reads require `transport.read`, `POST /api/rides` requires `transport.write`.
+variables:
+  baseUrl: https://myhealthcare.dev
+  bearerToken: ""
+auth:
+  - id: f284cacf-d4fc-4b73-8ecf-247db0fe996e
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{bearerToken}}"

@@ -1,0 +1,33 @@
+$kind: http-example
+name: |
+  The bearer token is missing, malformed or expired. Retry only with a
+  new valid token.
+request:
+  url: "{{baseUrl}}/api/rides?limit=25&offset=0&status=requested&patient_id=1001"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  queryParams:
+    limit: "25"
+    offset: "0"
+    status: requested
+    patient_id: "1001"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "missing bearer token"
+      }
+order: 3000

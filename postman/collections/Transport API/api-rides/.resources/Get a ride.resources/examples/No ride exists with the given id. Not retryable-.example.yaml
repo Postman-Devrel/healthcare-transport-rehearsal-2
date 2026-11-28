@@ -1,0 +1,31 @@
+$kind: http-example
+name: No ride exists with the given id. Not retryable.
+request:
+  url: "{{baseUrl}}/api/rides/:ride_id"
+  method: GET
+  headers:
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+    - key: Accept
+      value: application/json
+  pathVariables:
+    - key: ride_id
+      value: "5001"
+      disabled: false
+      description: (Required) Primary key of the ride.
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "ride 999999 not found"
+      }
+order: 4000

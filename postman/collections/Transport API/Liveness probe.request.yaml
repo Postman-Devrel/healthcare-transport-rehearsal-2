@@ -1,0 +1,13 @@
+$kind: http-request
+description: Unauthenticated. Returns `200` while the process is up.
+url: '{{baseUrl}}/health'
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Liveness probe.resources/examples
+order: 2000
+scripts:
+  - type: afterResponse
+    code: pm.test('Health returns 200', () => pm.response.to.have.status(200)); pm.test('Health is JSON', () => pm.response.to.be.json);
+    language: text/javascript
